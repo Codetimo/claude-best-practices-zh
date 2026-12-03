@@ -80,7 +80,7 @@ const readItems = manifest.items.map((it) => {
 });
 
 const notesCount = readItems.filter((i) => i.hasText && i.contentKind).length;
-const translationCount = readItems.filter((i) => i.hasText && !i.contentKind).length;
+const translationCount = new Set(readItems.filter((i) => i.hasText && !i.contentKind).map((i) => i.rel)).size;
 const noteLabel = (i) => ({ guide: '中文导读', event: '活动摘要' }[i.contentKind] || '');
 
 /* ---------------- 设计系统 ---------------- */

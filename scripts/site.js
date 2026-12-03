@@ -86,11 +86,13 @@ const docRows = (items) =>
 
 const full = manifest.items.filter((i) => labelOf(i) === '中文译文');
 const notes = manifest.items.filter((i) => ['中文导读', '活动摘要'].includes(labelOf(i)));
+// Different catalog IDs can refer to the same translation file.
+const fullCount = new Set(full.map((i) => `${bucketOf(i)}/${i.slug}.md`)).size;
 const other = manifest.items.length - full.length - notes.length;
 const docsIdx = [
   '# 中文译文目录',
   '',
-  `共 ${manifest.items.length} 条资源：${full.length} 篇全文译文，${notes.length} 条中文导读或活动摘要，其余 ${other} 条仅提供原站链接。`,
+  `共 ${manifest.items.length} 条资源：${fullCount} 篇独立全文译文（对应 ${full.length} 条目录记录），${notes.length} 条中文导读或活动摘要，另有 ${other} 条仅提供原站链接。`,
   '',
   '## 文章 Articles',
   '',

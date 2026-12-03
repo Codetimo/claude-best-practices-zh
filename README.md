@@ -7,7 +7,7 @@
 
 内容经 DeepSeek 三遍审校：① 逐篇对照原文修订译文（526 处）② 重新判定概念关系方向、删除噪声、补充关键缺失（141 条关系）③ 重做知识图谱可视化（分类聚类 + 力导向）。
 
-[![资源](https://img.shields.io/badge/资源-238%20条-blue)]() [![全文翻译](https://img.shields.io/badge/全文翻译-174%20篇-green)]() [![概念](https://img.shields.io/badge/概念条目-100-orange)]() [![关系](https://img.shields.io/badge/概念关系-202-purple)]()
+[![资源](https://img.shields.io/badge/资源-238%20条-blue)]() [![全文翻译](https://img.shields.io/badge/全文翻译-173%20篇-green)]() [![概念](https://img.shields.io/badge/概念条目-100-orange)]() [![关系](https://img.shields.io/badge/概念关系-202-purple)]()
 
 ---
 
@@ -16,7 +16,7 @@
 | 层 | 目录 | 内容 |
 | --- | --- | --- |
 | 原文快照 | [`raw/`](raw/) | 抓取当天的英文 Markdown 原文，不可变，可对照校验 |
-| 中文译文 | [`docs/zh/`](docs/zh/) | 174 篇完整译文，约 95 万字，保留全部代码块、表格、图片与链接 |
+| 中文译文 | [`docs/zh/`](docs/zh/) | 173 篇独立全文译文，约 95 万字，保留全部代码块、表格、图片与链接 |
 | 概念维基 | [`wiki/`](wiki/) | 100 个原子概念条目，双向链接 + Mermaid 知识图谱 + Sources 溯源账本 |
 | 思维导图 | [`mindmap/`](mindmap/) | [交互图谱](mindmap/graph.html)、[思维导图](mindmap/mindmap.html)、Mermaid 源码 |
 
