@@ -64,18 +64,24 @@ const readItems = manifest.items.map((it) => {
   const rel = `${bucketOf(it)}/${it.slug}.md`;
   const p = path.join(DOCS, rel);
   const src = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '';
+  const contentKind = fm(src, 'content_kind');
   const rawPath = path.join(ROOT, 'raw', rel);
   const rawSrc = fs.existsSync(rawPath) ? fs.readFileSync(rawPath, 'utf8') : '';
   return {
     ...it, rel, src, rawSrc,
     titleZh: src ? fm(src, 'title') || it.title : it.title,
     hasText: Boolean(src),
+    contentKind,
     hasRaw: Boolean(rawSrc),
     // 站内地址（RENDER_DOCS）或 GitHub 地址
-    url: RENDER_DOCS && src ? `/read/${rel.replace(/\.md$/, '.html')}` : `${BLOB}/docs/zh/${rel}`,
+    url: RENDER_DOCS && src ? `/read/${rel.replace(/\.md$/, '.html')}` : `${contentKind ? 'https://github.com/Codetimo/claude-best-practices-zh/blob/main' : BLOB}/docs/zh/${rel}`,
     enUrl: RENDER_DOCS && rawSrc ? `/en/${rel.replace(/\.md$/, '.html')}` : `${BLOB}/raw/${rel}`,
   };
 });
+
+const notesCount = readItems.filter((i) => i.hasText && i.contentKind).length;
+const translationCount = readItems.filter((i) => i.hasText && !i.contentKind).length;
+const noteLabel = (i) => ({ guide: '中文导读', event: '活动摘要' }[i.contentKind] || '');
 
 /* ---------------- 设计系统 ---------------- */
 const css = `
@@ -302,7 +308,7 @@ ${nav(current)}
   ${doc ? '<div id="readbar"><i></i></div>' : ''}
   <div class="topbar">
     <input id="q" type="search" placeholder="搜索概念与文章…" autocomplete="off"/>
-    <span class="meta">100 概念 · 173 译文</span>
+    <span class="meta">${GRAPH.nodes.length} 概念 · ${translationCount} 译文</span>
     ${doc ? `<div class="fontctl" role="group" aria-label="字号">
       <button type="button" data-fs="-1" title="减小字号">A−</button>
       <button type="button" data-fs="0" title="默认字号">A</button>
@@ -404,6 +410,9 @@ const write = (file, html) => {
 {
   let h = fs.readFileSync(path.join(SRC, 'landing.html'), 'utf8');
   h = h.replace('target="_blank" rel="noopener">\n          <div class="card"><svg', '>\n          <div class="card"><svg');
+  h = h.replaceAll('{{RESOURCE_COUNT}}', String(readItems.length))
+    .replaceAll('{{TRANSLATION_COUNT}}', String(translationCount))
+    .replaceAll('{{NOTES_COUNT}}', String(notesCount));
   write('index.html', h);
   write('404.html', h.replace('<title>', '<title>404 · '));
 }
@@ -447,7 +456,7 @@ const write = (file, html) => {
       <h3>${label}<span>${items.length} 篇</span></h3>
       ${items.map((i) => `
         <div class="idx-row">
-          <div class="t"><a href="${i.url}">${i.titleZh}</a><small>${i.title}</small></div>
+          <div class="t"><a href="${i.url}">${i.titleZh}</a><small>${noteLabel(i) ? `${noteLabel(i)} · ` : ''}${i.title}</small></div>
           <div class="m">${String(i.date).slice(0, 10)}${i.readTime ? ` · ${i.readTime} min` : ''}
             <span class="row-links">${i.hasRaw ? `<a href="${i.enUrl}">EN</a>` : ''}</span>
           </div>
@@ -471,10 +480,10 @@ const write = (file, html) => {
   write('read/index.html', page({
     title: '中文译文目录 · Claude 最佳实践',
     current: 'read/index.html',
-    desc: '173 篇 Claude 官方文章的中文译文目录',
+    desc: 'Claude 最佳实践中文译文、导读与活动摘要目录',
     body: `<article>
       <div class="hero-mini"><h1>中文译文</h1>
-      <p>仓库 <code>docs/zh/</code> 里的 ${readItems.filter((i) => i.hasText).length} 篇译文，全部放在站内直接读；每行右侧的「EN」是同一篇的英文原文快照。</p></div>
+      <p>仓库 <code>docs/zh/</code> 收录 ${translationCount} 篇全文译文及 ${notesCount} 条导读或活动摘要。标为「EN」的链接指向英文原文快照。</p></div>
       ${table(arts, 'articles', '文章')}
       ${table(guides, 'guides', '指南')}
       ${table(webs, 'webinars', '网络研讨会')}
@@ -483,7 +492,7 @@ const write = (file, html) => {
   }));
   for (const i of readItems) {
     if (!i.hasText) continue;
-    search.push({ t: i.titleZh, u: i.url, k: `${TYPE_LABEL[i.type]} · ${String(i.date).slice(0, 10)}`, x: `${i.title} ${i.excerpt || ''}` });
+    search.push({ t: i.titleZh, u: i.url, k: `${noteLabel(i) || TYPE_LABEL[i.type]} · ${String(i.date).slice(0, 10)}`, x: `${i.title} ${i.excerpt || ''}` });
   }
 }
 
@@ -633,6 +642,7 @@ if (RENDER_DOCS) {
             ${(i.products || []).slice(0, 2).map((x) => `<span class="tag">${x}</span>`).join('')}
             ${srcUrl ? `<a href="${srcUrl}" target="_blank" rel="noopener">原文 ↗</a>` : ''}
             ${i.hasRaw ? `<a href="${i.enUrl}">English</a>` : ''}
+            ${noteLabel(i) ? `<span class="tag">${noteLabel(i)}</span>` : ''}
 
           </div>
           <h1>${i.titleZh}</h1>
@@ -640,7 +650,7 @@ if (RENDER_DOCS) {
           ${html}
           ${relatedConcepts(i.rel)}
           ${pager(list, idx)}
-          <div class="note">本文由模型翻译并经二次校对，产品行为、价格与限制以<a href="${srcUrl}" target="_blank" rel="noopener">英文原文</a>为准。</div>
+          <div class="note">${noteLabel(i) ? `本页是${noteLabel(i)}，并非全文译文。详情以<a href="${srcUrl}" target="_blank" rel="noopener">官方页面</a>为准。` : `本文由模型翻译并经二次校对，产品行为、价格与限制以<a href="${srcUrl}" target="_blank" rel="noopener">英文原文</a>为准。`}</div>
         </article>`,
       }));
     });

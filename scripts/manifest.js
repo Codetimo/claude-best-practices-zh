@@ -34,6 +34,17 @@ const list = [...items.values()].map((it, idx) => {
   };
 });
 
+// Keep editorially added official resources when pagination omits them.
+const additionsPath = path.join(dataDir, 'resource-additions.json');
+if (fs.existsSync(additionsPath)) {
+  const present = new Set(list.map((it) => it.id));
+  for (const it of JSON.parse(fs.readFileSync(additionsPath, 'utf8'))) {
+    if (present.has(it.id)) continue;
+    list.push({ n: list.length + 1, ...it });
+    present.add(it.id);
+  }
+}
+
 fs.writeFileSync(path.join(__dirname, '..', 'manifest.json'), JSON.stringify({ source: 'https://claude.com/resources/best-practices', count: list.length, items: list }, null, 2));
 const counts = list.reduce((a, x) => ((a[x.type + (x.noBody ? ':nobody' : '')] = (a[x.type + (x.noBody ? ':nobody' : '')] || 0) + 1), a), {});
 console.log('manifest items', list.length, counts);

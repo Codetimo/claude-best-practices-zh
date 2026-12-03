@@ -1,6 +1,6 @@
 {
   "source": "https://claude.com/resources/best-practices",
-  "count": 231,
+  "count": 238,
   "items": [
     {
       "n": 1,
@@ -4476,6 +4476,137 @@
       ],
       "readTime": null,
       "noBody": false
+    },
+    {
+      "n": 232,
+      "id": "article-anthropic-research-migrating-api-to-rust",
+      "type": "blogPost",
+      "title": "Migrating our Messages API to Rust",
+      "slug": "migrating-api-to-rust",
+      "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "host": "www.anthropic.com",
+      "date": "2026-11-25",
+      "excerpt": "Anthropic 把旧版 Python 服务当作行为基线，逐步核对 Rust 版本。请求只触发一次模型推理，再把同一份模型输出交给 Rust；这样，回复本身的随机性不会掩盖 API 处理差异，也不用把一次请求计费两次。",
+      "products": [
+        "Claude Platform"
+      ],
+      "categorySlugs": [
+        "insights",
+        "best-practices"
+      ],
+      "readTime": null,
+      "noBody": false
+    },
+    {
+      "n": 233,
+      "id": "article-enterprise-guide-to-securing-coding-agents",
+      "type": "blogPost",
+      "title": "The enterprise guide to securing coding agents",
+      "slug": "enterprise-guide-to-securing-coding-agents",
+      "url": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
+      "host": null,
+      "date": "2026-11-23",
+      "excerpt": "这份指南把团队部署 Claude Code 时的安全决策拆成几层：智能体能读写什么、能连接哪些服务、哪些操作要审批，以及管理员如何集中强制执行这些边界。",
+      "products": [
+        "Claude Code"
+      ],
+      "categorySlugs": [
+        "best-practices"
+      ],
+      "readTime": 18,
+      "noBody": false
+    },
+    {
+      "n": 234,
+      "id": "article-claude-dev-chaos-loop-claude-docs-launch",
+      "type": "blogPost",
+      "title": "Using a \"chaos loop\" to harden the Claude Docs launch: 60 server errors across billions of requests",
+      "slug": "chaos-loop-claude-docs-launch",
+      "url": "https://claude.dev/blog/chaos-loop-claude-docs-launch/",
+      "host": "claude.dev",
+      "date": "2026-11-17",
+      "excerpt": "Claude Docs 团队在接近生产环境的预发布集群上，反复用合成流量做压测、注入故障、读取遥测、修复，再复测。文章把重点放在故障能否定位：如果只有错误总数，却没有足够的日志、指标和追踪信息，自动化很难知道该改哪里。",
+      "products": [
+        "Claude Code",
+        "Claude apps"
+      ],
+      "categorySlugs": [
+        "best-practices"
+      ],
+      "readTime": null,
+      "noBody": false
+    },
+    {
+      "n": 235,
+      "id": "article-claude-dev-how-the-claude-code-team-thinks-about-verification",
+      "type": "blogPost",
+      "title": "How the Claude Code team thinks about verification",
+      "slug": "how-the-claude-code-team-thinks-about-verification",
+      "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+      "host": "claude.dev",
+      "date": "2026-11-16",
+      "excerpt": "文章推荐三类互补的验证：端到端测试检查真实用户流程，属性测试用大量输入检验应始终成立的条件，差分测试则比较同一份输入在两种实现下的结果。",
+      "products": [
+        "Claude Code"
+      ],
+      "categorySlugs": [
+        "best-practices"
+      ],
+      "readTime": null,
+      "noBody": false
+    },
+    {
+      "n": 236,
+      "id": "aaeff6f4-5a50-4347-a80b-d46baf555320",
+      "type": "blogPost",
+      "title": "Using Claude Opus 5.5 as your daily driver for knowledge work",
+      "slug": "using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "url": "https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work",
+      "host": null,
+      "date": "2026-11-12",
+      "excerpt": "Anthropic 用研究、分析和可交付文档说明什么时候值得选 Opus 5.5：任务需要判断、综合多份材料，或交付物需要反复核对时，可以用一个真实任务试跑，而不是只比较模型名称。",
+      "products": [],
+      "categorySlugs": [
+        "best-practices"
+      ],
+      "readTime": 12,
+      "noBody": false
+    },
+    {
+      "n": 237,
+      "id": "ca94b3c5-01ed-4b95-8114-fd3ed9148408",
+      "type": "webinar",
+      "title": "How the Claude Code team does code review",
+      "slug": "how-the-claude-code-team-does-code-review",
+      "url": "https://claude.com/resources/webinars/how-the-claude-code-team-does-code-review",
+      "host": null,
+      "date": "2026-11-18T20:00:00.000Z",
+      "excerpt": "官方录播需登记；附同名文章链接。",
+      "products": [
+        "Claude Code"
+      ],
+      "categorySlugs": [
+        "best-practices"
+      ],
+      "readTime": null,
+      "noBody": true
+    },
+    {
+      "n": 238,
+      "id": "c4f670ee-9b61-4be6-88bc-bb9f8f10476b",
+      "type": "webinar",
+      "title": "Claude for Security Leaders: Cyber 101 Virtual Workshop with Tenex",
+      "slug": "claude-for-security-leaders-cyber-101-virtual-workshop-with-tenex",
+      "url": "https://claude.com/resources/webinars/claude-for-security-leaders-cyber-101-virtual-workshop-with-tenex",
+      "host": null,
+      "date": "2026-12-14T16:30:00.000Z",
+      "excerpt": "官方活动：Anthropic 与 Tenex 联合举办的安全入门工作坊。",
+      "products": [],
+      "categorySlugs": [
+        "best-practices"
+      ],
+      "readTime": null,
+      "noBody": true
     }
   ]
 }
