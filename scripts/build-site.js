@@ -483,7 +483,7 @@ const write = (file, html) => {
     desc: 'Claude 最佳实践中文译文、导读与活动摘要目录',
     body: `<article>
       <div class="hero-mini"><h1>中文译文</h1>
-      <p>仓库 <code>docs/zh/</code> 收录 ${translationCount} 篇全文译文及 ${notesCount} 条导读或活动摘要。标为「EN」的链接指向英文原文快照。</p></div>
+      <p>仓库 <code>docs/zh/</code> 收录 ${translationCount} 份原有中文译文文件（含指南导言和活动页译文），另有 ${notesCount} 条新增导读或活动摘要。标为「EN」的链接指向英文原文快照。</p></div>
       ${table(arts, 'articles', '文章')}
       ${table(guides, 'guides', '指南')}
       ${table(webs, 'webinars', '网络研讨会')}

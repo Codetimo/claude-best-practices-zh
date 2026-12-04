@@ -92,7 +92,7 @@ const other = manifest.items.length - full.length - notes.length;
 const docsIdx = [
   '# 中文译文目录',
   '',
-  `共 ${manifest.items.length} 条资源：${fullCount} 篇独立全文译文（对应 ${full.length} 条目录记录），${notes.length} 条中文导读或活动摘要，另有 ${other} 条仅提供原站链接。`,
+  `共 ${manifest.items.length} 条资源：原有 ${fullCount} 份中文译文文件（对应 ${full.length} 条目录记录，含指南导言和活动页译文），另有 ${notes.length} 条新增导读或活动摘要、${other} 条仅提供原站链接。`,
   '',
   '## 文章 Articles',
   '',
