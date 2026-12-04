@@ -30,6 +30,14 @@ const zhTitle = (rel) => {
   return t ? t[1] : null;
 };
 
+const contentLabel = (rel) => {
+  const p = path.join(DOCS, rel);
+  if (!fs.existsSync(p)) return null;
+  const kind = fs.readFileSync(p, 'utf8').match(/^content_kind: "(guide|event)"/m)?.[1];
+  return kind === 'guide' ? '中文导读' : kind === 'event' ? '活动摘要' : '中文译文';
+};
+const labelOf = (it) => contentLabel(`${bucketOf(it)}/${it.slug}.md`);
+
 /* ---------------- wiki/INDEX.md ---------------- */
 const totalMentions = nodes.reduce((a, n) => a + n.count, 0);
 const idx = [
@@ -71,28 +79,32 @@ const docRows = (items) =>
       const rel = `${bucketOf(it)}/${it.slug}.md`;
       const t = zhTitle(rel);
       const zt = t || it.title;
-      const r = fs.existsSync(path.join(DOCS, rel)) ? `[中文译文](zh/${rel})` : '—';
+      const label = contentLabel(rel);
+      const r = label ? `[${label}](zh/${rel})` : '—';
       return `| ${String(it.date).slice(0, 10)} | ${it.title} | ${zt} | ${(it.products || []).join('、')} | ${r} | [原站](${it.url}) |`;
     });
 
-const full = manifest.items.filter((i) => !i.noBody);
-const nobody = manifest.items.filter((i) => i.noBody);
+const full = manifest.items.filter((i) => labelOf(i) === '中文译文');
+const notes = manifest.items.filter((i) => ['中文导读', '活动摘要'].includes(labelOf(i)));
+// Different catalog IDs can refer to the same translation file.
+const fullCount = new Set(full.map((i) => `${bucketOf(i)}/${i.slug}.md`)).size;
+const other = manifest.items.length - full.length - notes.length;
 const docsIdx = [
   '# 中文译文目录',
   '',
-  `共 ${manifest.items.length} 条资源：${full.length} 条有正文（已全文翻译），${nobody.length} 条为录播/报名页（仅摘要）。`,
+  `共 ${manifest.items.length} 条资源：原有 ${fullCount} 份中文译文文件（对应 ${full.length} 条目录记录，含指南导言和活动页译文），另有 ${notes.length} 条新增导读或活动摘要、${other} 条仅提供原站链接。`,
   '',
   '## 文章 Articles',
   '',
   '| 日期 | 原文标题 | 中文标题 | 产品 | 译文 | 原文 |',
   '| --- | --- | --- | --- | --- | --- |',
-  ...docRows(full.filter((i) => i.type === 'blogPost')),
+  ...docRows(manifest.items.filter((i) => i.type === 'blogPost')),
   '',
   '## 指南 Guides',
   '',
   '| 日期 | 原文标题 | 中文标题 | 产品 | 译文 | 原文 |',
   '| --- | --- | --- | --- | --- | --- |',
-  ...docRows(full.filter((i) => i.type === 'guide')),
+  ...docRows(manifest.items.filter((i) => i.type === 'guide')),
   '',
   '## 网络研讨会 Webinars（含录播）',
   '',

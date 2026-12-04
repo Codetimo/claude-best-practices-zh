@@ -1,13 +1,18 @@
 # 中文译文目录
 
-共 231 条资源：174 条有正文（已全文翻译），57 条为录播/报名页（仅摘要）。
+共 238 条资源：原有 173 份中文译文文件（对应 174 条目录记录，含指南导言和活动页译文），另有 7 条新增导读或活动摘要、57 条仅提供原站链接。
 
 ## 文章 Articles
 
 | 日期 | 原文标题 | 中文标题 | 产品 | 译文 | 原文 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-11-25 | Migrating our Messages API to Rust | Messages API 迁移到 Rust：怎样验证新旧实现一致 | Claude Platform | [中文导读](zh/articles/migrating-api-to-rust.md) | [原站](https://www.anthropic.com/research/migrating-api-to-rust) |
+| 2026-11-23 | The enterprise guide to securing coding agents | 企业如何为编程智能体设定安全边界 | Claude Code | [中文导读](zh/articles/enterprise-guide-to-securing-coding-agents.md) | [原站](https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents) |
+| 2026-11-17 | Using a "chaos loop" to harden the Claude Docs launch: 60 server errors across billions of requests | Claude Docs 上线前的混沌测试 | Claude Code、Claude apps | [中文导读](zh/articles/chaos-loop-claude-docs-launch.md) | [原站](https://claude.dev/blog/chaos-loop-claude-docs-launch/) |
+| 2026-11-16 | How the Claude Code team thinks about verification | Claude Code 团队如何验证代码改动 | Claude Code | [中文导读](zh/articles/how-the-claude-code-team-thinks-about-verification.md) | [原站](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) |
 | 2026-11-13 | Building always-on agents | 构建常驻智能体 | Claude Platform | [中文译文](zh/articles/building-always-on-agents.md) | [原站](https://claude.com/resources/articles/building-always-on-agents) |
 | 2026-11-13 | The Claude Tag guide for startups | 面向初创企业的 Claude Tag 指南 | Claude Tag | [中文译文](zh/articles/claude-tag-guide-for-startups.md) | [原站](https://claude.com/resources/articles/claude-tag-guide-for-startups) |
+| 2026-11-12 | Using Claude Opus 5.5 as your daily driver for knowledge work | 用 Claude Opus 5.5 做日常知识工作 |  | [中文导读](zh/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work.md) | [原站](https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work) |
 | 2026-11-10 | How Curative is building a national provider network with agents on Claude | Curative 如何借助 Claude 上的智能体构建全国医疗服务提供方网络 | Claude Platform、Claude Code | [中文译文](zh/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude.md) | [原站](https://claude.com/resources/articles/how-curative-is-building-a-national-provider-network-with-agents-on-claude) |
 | 2026-11-09 | Safely scaling multi-agent teams with Claude Fable 5.2 | 使用 Claude Fable 5.2 安全扩展多智能体团队 |  | [中文译文](zh/articles/safely-scaling-multi-agent-teams-with-fable-5-2.md) | [原站](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/) |
 | 2026-11-09 | Which Claude model should you build with? | 该用哪个 Claude 模型来构建？ | Claude Platform、Claude Code | [中文译文](zh/articles/which-claude-model-should-you-build-with.md) | [原站](https://claude.dev/blog/which-claude-model-should-you-build-with/) |
@@ -174,6 +179,8 @@
 
 | 日期 | 原文标题 | 中文标题 | 产品 | 译文 | 原文 |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-14 | Claude for Security Leaders: Cyber 101 Virtual Workshop with Tenex | 面向安全负责人的 Claude 入门工作坊（Anthropic × Tenex） |  | [活动摘要](zh/webinars/claude-for-security-leaders-cyber-101-virtual-workshop-with-tenex.md) | [原站](https://claude.com/resources/webinars/claude-for-security-leaders-cyber-101-virtual-workshop-with-tenex) |
+| 2026-11-18 | How the Claude Code team does code review | Claude Code 团队如何做代码审查（研讨会） | Claude Code | [活动摘要](zh/webinars/how-the-claude-code-team-does-code-review.md) | [原站](https://claude.com/resources/webinars/how-the-claude-code-team-does-code-review) |
 | 2026-11-17 | Build Agents with Claude Models on Google Cloud | 在 Google Cloud 上使用 Claude 模型构建智能体 | Claude Platform、Claude Code | [中文译文](zh/webinars/build-agents-with-claude-platform-on-google-cloud.md) | [原站](https://claude.com/resources/webinars/build-agents-with-claude-platform-on-google-cloud) |
 | 2026-11-12 | Claude for Nonprofits: A Staff Guide to Making Claude Useful on Day One | Claude for Nonprofits：让 Claude 在第一天就发挥作用的员工指南 | Claude for Nonprofits | [中文译文](zh/webinars/claude-for-nonprofits-a-staff-guide-to-making-claude-useful-on-day-one.md) | [原站](https://claude.com/resources/webinars/claude-for-nonprofits-a-staff-guide-to-making-claude-useful-on-day-one) |
 | 2026-11-04 | Unified Claude: What it means for admins | 统一版 Claude：对管理员意味着什么 | Claude Enterprise、Claude Cowork、Claude apps | [中文译文](zh/webinars/unified-claude-what-it-means-for-admins.md) | [原站](https://claude.com/resources/webinars/unified-claude-what-it-means-for-admins) |
